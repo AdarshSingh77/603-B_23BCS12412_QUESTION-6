@@ -1,0 +1,58 @@
+import java.util.*;
+abstract class Person{
+    String name;
+    int age;
+
+    Person(String name, int age){
+        this.name = name;
+        this.age = age;
+    }
+    abstract void displayDetails();
+}
+class Student extends Person{
+    int roll;
+    Student(String name, int age, int roll){
+        super(name, age);
+        this.roll = roll;
+    }
+    void displayDetails(){
+        System.out.println("Students Details:");
+        System.out.println("Name: "+ name);
+        System.out.println("Age: "+ age);
+        System.out.println("Roll Number:" + roll);
+    }
+}
+class Teacher extends Person{
+    int code;
+    Teacher(String name, int age, int code){
+        super(name, age);
+        this.code = code;
+    }
+    void displayDetails(){
+        System.out.println("Teacher's Details: ");
+        System.out.println("Name: "+ name);
+        System.out.println("Age: "+ age);
+        System.out.println("Subject Code: "+ code);
+    }
+}
+public class Main {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int type = sc.nextInt();
+        String name = sc.next();
+        int age = sc.nextInt();
+
+        if(type == 1){
+            int roll = sc.nextInt();
+            Student s = new Student(name, age, roll);
+            s.displayDetails();
+        }else if(type == 2){
+            int code = sc.nextInt();
+            Teacher t = new Teacher(name, age, code);
+            t.displayDetails();
+        }else{
+            System.out.println("Invalis Inputs");
+        }
+    }
+}
